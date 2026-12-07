@@ -230,7 +230,7 @@ class MacroAssembler: public Assembler {
   void dbl_to_flt16(Register dst, XMMRegister src, XMMRegister tmp) {
     // Use separate tmp XMM register because future callers may
     // require the src XMM register to be unchanged.
-    vcvtsd2sh(tmp, src, Assembler::AVX_128bit);
+    vcvtsd2sh(tmp, src);
     movdl(dst, tmp);
     movswl(dst, dst);
   }

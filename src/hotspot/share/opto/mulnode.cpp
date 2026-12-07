@@ -1956,7 +1956,8 @@ const Type* FmaHFNode::Value(PhaseGVN* phase) const {
   float f2 = t2->getf();
   float f3 = t3->getf();
   if (StubRoutines::d2hf_adr() == nullptr) {
-    // Fall back to a range restriction if the precise instruction is missing.
+    // Fall back to a range restriction and avoid intermediate fp16 midpoints
+    // if the precise instruction is missing.
     float value = fma(f1, f2, f3);
     int masked = jint_cast(value) & 0x1FFF; // 13 low-order bits
     if (masked == 0x1000 || ABS(value) <= 0x1.0P-14) {
@@ -1965,7 +1966,7 @@ const Type* FmaHFNode::Value(PhaseGVN* phase) const {
     return TypeH::make(value);
   }
   // calculating the result in float64 avoids double rounding errors on conversion to float16
-  return TypeH::make((double) f1 * f2 + f3);
+  return TypeH::make(StubRoutines::d2hf((double) f1 * f2 + f3));
 #endif
 }
 
