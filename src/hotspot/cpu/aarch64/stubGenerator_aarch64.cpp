@@ -11147,7 +11147,37 @@ class StubGenerator: public StubCodeGenerator {
     StubCodeMark mark(this, stub_id);
     address entry = __ pc();
     BLOCK_COMMENT("Entry:");
+
     __ dbl_to_flt16(r0, v0, v1);
+    __ ret(lr);
+
+    // record the stub entry and end
+    store_archive_data(stub_id, entry, __ pc());
+
+    return entry;
+  }
+
+  // r0 = input (short)
+  // r1 = input (short)
+  // r2 = input (short)
+  // r0 = result (float16)
+  address generate_fma16() {
+    StubId stub_id = StubId::stubgen_fma16_id;
+    int entry_count = StubInfo::entry_count(stub_id);
+    assert(entry_count == 1, "sanity check");
+    address start = load_archive_data(stub_id);
+    if (start != nullptr) {
+      return start;
+    }
+    __ align(CodeEntryAlignment);
+    StubCodeMark mark(this, stub_id);
+    address entry = __ pc();
+    BLOCK_COMMENT("Entry:");
+    __ mov(v0, __ H, 0, r0);
+    __ mov(v1, __ H, 0, r1);
+    __ mov(v2, __ H, 0, r2);
+    __ fmaddh(v0, v0, v1, v2);
+    __ smov(r0, v0, __ H, 0);
     __ ret(lr);
 
     // record the stub entry and end

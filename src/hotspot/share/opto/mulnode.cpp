@@ -32,6 +32,7 @@
 #include "opto/mulnode.hpp"
 #include "opto/phaseX.hpp"
 #include "opto/rangeinference.hpp"
+#include "runtime/stubRoutines.hpp"
 #include "opto/subnode.hpp"
 #include "utilities/powerOfTwo.hpp"
 
@@ -1952,21 +1953,14 @@ const Type* FmaHFNode::Value(PhaseGVN* phase) const {
 #ifndef __STDC_IEC_559__
   return Type::HALF_FLOAT;
 #else
-  float f1 = t1->getf();
-  float f2 = t2->getf();
-  float f3 = t3->getf();
-  if (StubRoutines::d2hf_adr() == nullptr) {
-    // Fall back to a range restriction and avoid intermediate fp16 midpoints
-    // if the precise instruction is missing.
-    float value = fma(f1, f2, f3);
-    int masked = jint_cast(value) & 0x1FFF; // 13 low-order bits
-    if (masked == 0x1000 || ABS(value) <= 0x1.0P-14) {
-      return Type::HALF_FLOAT;
-    }
-    return TypeH::make(value);
+  jshort h1 = t1->geth();
+  jshort h2 = t2->geth();
+  jshort h3 = t3->geth();
+  if (StubRoutines::fma16() == nullptr) {
+    return Type::HALF_FLOAT;
   }
-  // calculating the result in float64 avoids double rounding errors on conversion to float16
-  return TypeH::make(StubRoutines::d2hf((double) f1 * f2 + f3));
+  // Math library does not have fm16 so use a runtime stub.
+  return TypeH::make(StubRoutines::fma16(h1, h2, h3));
 #endif
 }
 
