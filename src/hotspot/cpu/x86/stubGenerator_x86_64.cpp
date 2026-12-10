@@ -4581,7 +4581,7 @@ address StubGenerator::generate_fma16() {
   // No need for RuntimeStub frame since it is called only during JIT compilation
 
   // Load into xmm registers, calculate, and put result in rax
-  __ fma16(rax, c_rarg0, c_rarg1, c_rarg2);
+  __ fma16(rax, c_rarg0, c_rarg1, c_rarg2, xmm0, xmm1, xmm2);
 
   __ ret(0);
 

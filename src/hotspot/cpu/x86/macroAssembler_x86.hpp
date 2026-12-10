@@ -227,16 +227,17 @@ class MacroAssembler: public Assembler {
     vcvtph2ps(dst, dst, Assembler::AVX_128bit);
   }
 
-  void fma16(Register dst, Register a, Register b, Register c) {
+  void fma16(Register dst, Register a, Register b, Register c,
+                           XMMRegister tmp0, XMMRegister tmp1, XMMRegister tmp2) {
     // Load integer arguments into xmm registers
-    movdl(xmm1, a);
-    movdl(xmm2, b);
-    movdl(xmm0, c);
+    movdl(tmp1, a);
+    movdl(tmp2, b);
+    movdl(tmp0, c);
 
-    // Calculate and put result in rax
-    vfmadd231sh(xmm0, xmm1, xmm2);
+    // Calculate and put result in dst
+    vfmadd231sh(tmp0, tmp1, tmp2);
 
-    movdl(dst, xmm0);
+    movdl(dst, tmp0);
   }
 
   // Alignment
