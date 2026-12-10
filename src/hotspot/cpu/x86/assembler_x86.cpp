@@ -2125,14 +2125,6 @@ void Assembler::vcvtph2ps(XMMRegister dst, Address src, int vector_len) {
   emit_operand(dst, src, 0);
 }
 
-void Assembler::vcvtsd2sh(XMMRegister dst, XMMRegister src) {
-  assert(VM_Version::supports_avx512_fp16(), "");
-  InstructionAttr attributes(AVX_128bit, /* rex_w */ true, /* legacy_mode */ false, /* no_mask_reg */ true, /*uses_vl */ false);
-  attributes.set_is_evex_instruction();
-  int encode = vex_prefix_and_encode(dst->encoding(), 0, src->encoding(), VEX_SIMD_F2, VEX_OPCODE_MAP5, &attributes);
-  emit_int16(0x5A, (0xC0 | encode));
-}
-
 void Assembler::cvtdq2ps(XMMRegister dst, XMMRegister src) {
   InstructionAttr attributes(AVX_128bit, /* rex_w */ false, /* legacy_mode */ false, /* no_mask_reg */ true, /* uses_vl */ true);
   int encode = simd_prefix_and_encode(dst, xnoreg, src, VEX_SIMD_NONE, VEX_OPCODE_0F, &attributes);

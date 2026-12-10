@@ -1300,9 +1300,6 @@ private:
   void vcvtps2ph(Address dst, XMMRegister src, int imm8, int vector_len);
   void vcvtph2ps(XMMRegister dst, Address src, int vector_len);
 
-  // Convert Double Precision Floating-Point value to Halffloat
-  void vcvtsd2sh(XMMRegister dst, XMMRegister src);
-
   // Convert Packed Halffloat to Packed integral values
   void evcvttph2dq(XMMRegister dst, XMMRegister src, int vector_len);
   void evcvttph2qq(XMMRegister dst, XMMRegister src, int vector_len);

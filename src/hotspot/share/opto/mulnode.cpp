@@ -1957,9 +1957,12 @@ const Type* FmaHFNode::Value(PhaseGVN* phase) const {
   jshort h2 = t2->geth();
   jshort h3 = t3->geth();
   if (StubRoutines::fma16() == nullptr) {
+    assert(false, "wat");
     return Type::HALF_FLOAT;
   }
-  // Math library does not have fm16 so use a runtime stub.
+  if (UseNewCode)
+    return TypeH::make(fma(t1->getf(), t2->getf(), t3->getf()));
+  // The standard math library lacks fma16 so use a runtime stub.
   return TypeH::make(StubRoutines::fma16(h1, h2, h3));
 #endif
 }

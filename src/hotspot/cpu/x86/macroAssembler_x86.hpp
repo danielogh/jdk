@@ -227,12 +227,16 @@ class MacroAssembler: public Assembler {
     vcvtph2ps(dst, dst, Assembler::AVX_128bit);
   }
 
-  void dbl_to_flt16(Register dst, XMMRegister src, XMMRegister tmp) {
-    // Use separate tmp XMM register because future callers may
-    // require the src XMM register to be unchanged.
-    vcvtsd2sh(tmp, src);
-    movdl(dst, tmp);
-    movswl(dst, dst);
+  void fma16(Register dst, Register a, Register b, Register c) {
+    // Load integer arguments into xmm registers
+    movdl(xmm1, c_rarg0);
+    movdl(xmm2, c_rarg1);
+    movdl(xmm0, c_rarg2);
+
+    // Calculate and put result in rax
+    vfmadd231sh(xmm0, xmm1, xmm2);
+
+    movdl(rax, xmm0);
   }
 
   // Alignment

@@ -345,12 +345,7 @@ public:
     typedef jfloat (*hf2f_stub_t)(jshort x);
     return ((hf2f_stub_t)_hf2f)(x);
   }
-  static jshort d2hf(jdouble x) {
-    assert(_d2hf != nullptr, "stub is not implemented on this platform");
-    MACOS_AARCH64_ONLY(ThreadWXEnable wx(WXExec, Thread::current());) // About to call into code cache
-    typedef jshort (*d2hf_stub_t)(jdouble x);
-    return ((d2hf_stub_t)_d2hf)(x);
-  }
+
   static jshort fma16(jshort a, jshort b, jshort c) {
     assert(_fma16 != nullptr, "stub is not implemented on this platform");
     MACOS_AARCH64_ONLY(ThreadWXEnable wx(WXExec, Thread::current());) // About to call into code cache

@@ -4558,41 +4558,6 @@ address StubGenerator::generate_floatToFloat16() {
 *  Arguments:
 *
 *  Input:
-*       xmm0   - double
-*
-*  Output:
-*        rax   - float16  jshort
-*/
-address StubGenerator::generate_doubleToFloat16() {
-  StubId stub_id = StubId::stubgen_d2hf_id;
-  int entry_count = StubInfo::entry_count(stub_id);
-  assert(entry_count == 1, "sanity check");
-  address start = load_archive_data(stub_id);
-  if (start != nullptr) {
-    return start;
-  }
-  StubCodeMark mark(this, stub_id);
-
-  start = __ pc();
-
-  BLOCK_COMMENT("Entry:");
-  // No need for RuntimeStub frame since it is called only during JIT compilation
-
-  // Convert and put result into rax
-  __ dbl_to_flt16(rax, xmm0, xmm1);
-
-  __ ret(0);
-
-  // record the stub entry and end
-  store_archive_data(stub_id, start, __ pc());
-
-  return start;
-}
-
-/**
-*  Arguments:
-*
-*  Input:
 *       c_rarg0 - float16  jshort
 *       c_rarg1 - float16  jshort
 *       c_rarg2 - float16  jshort
@@ -4620,9 +4585,8 @@ address StubGenerator::generate_fma16() {
   __ movdl(xmm2, c_rarg1);
   __ movdl(xmm0, c_rarg2);
 
-  // Calculate and put result in rax
-  __ vfmadd231sh(xmm0, xmm1, xmm2);
-  __ movdl(rax, xmm0);
+  // Load into xmm registers, calculate, and put result in rax
+  __ fma16(rax, c_rarg0, c_rarg1, c_rarg2);
 
   __ ret(0);
 
@@ -5104,10 +5068,6 @@ void StubGenerator::generate_initial_stubs() {
       StubRoutines::_hf2f = generate_float16ToFloat();
       StubRoutines::_f2hf = generate_floatToFloat16();
     }
-  }
-
-  if (VM_Version::supports_avx512_fp16()) {
-    StubRoutines::_d2hf = generate_doubleToFloat16();
   }
 
   generate_libm_stubs();
