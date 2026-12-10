@@ -632,7 +632,7 @@ public:
                            FloatRegister tmp0, FloatRegister tmp1, FloatRegister tmp2) {
     mov(tmp0, H, 0, a);
     mov(tmp1, H, 0, b);
-    mov(tmp1, H, 0, c);
+    mov(tmp2, H, 0, c);
     fmaddh(tmp0, tmp0, tmp1, tmp2);
     smov(dst, tmp0, H, 0);
   }
