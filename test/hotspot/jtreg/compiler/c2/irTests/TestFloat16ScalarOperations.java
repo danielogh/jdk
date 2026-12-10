@@ -758,7 +758,7 @@ public class TestFloat16ScalarOperations {
         // Avoid double-rounding inaccuracies
         assertResult(fma(valueOf(8.875), valueOf(116), valueOf(-0.000000178813934326171875)).floatValue(), 1029, "testFMAConstantFolding");
 
-        // If calculcted in fp32 an intermediate result would land on an fp16 midpoint
+        // If calculated in fp32 an intermediate result would land on an fp16 midpoint
         assertResult(fma(valueOf(-0.33251953125), valueOf(0.000024378299713134765625), valueOf(-0.0004832744598388671875)).floatValue(), -0.000491619110107421875f, "testFMAConstantFolding");
 
         // subnormal result; an fp32 intermediate result would land on an fp16 midpoint
