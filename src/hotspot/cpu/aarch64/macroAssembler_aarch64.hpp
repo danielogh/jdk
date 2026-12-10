@@ -628,12 +628,13 @@ public:
     fcvths(dst, tmp);
   }
 
-  void fma16(Register dst, Register a, Register b, Register c) {
-    mov(v0, H, 0, a);
-    mov(v1, H, 0, b);
-    mov(v2, H, 0, c);
-    fmaddh(v0, v0, v1, v2);
-    smov(dst, v0, H, 0);
+  void fma16(Register dst, Register a, Register b, Register c,
+                           FloatRegister tmp0, FloatRegister tmp1, FloatRegister tmp2) {
+    mov(tmp0, H, 0, a);
+    mov(tmp1, H, 0, b);
+    mov(tmp1, H, 0, c);
+    fmaddh(tmp0, tmp0, tmp1, tmp2);
+    smov(dst, tmp0, H, 0);
   }
 
   // Generalized Test Bit And Branch, including a "far" variety which
