@@ -11148,7 +11148,7 @@ class StubGenerator: public StubCodeGenerator {
     StubCodeMark mark(this, stub_id);
     address entry = __ pc();
     BLOCK_COMMENT("Entry:");
-    __ fma16(r0, r0, r1, r2);
+    __ fma16(r0, r0, r1, r2, v0, v1, v2);
     __ ret(lr);
 
     // record the stub entry and end
