@@ -4580,11 +4580,6 @@ address StubGenerator::generate_fma16() {
   BLOCK_COMMENT("Entry:");
   // No need for RuntimeStub frame since it is called only during JIT compilation
 
-  // Load integer arguments into xmm registers
-  __ movdl(xmm1, c_rarg0);
-  __ movdl(xmm2, c_rarg1);
-  __ movdl(xmm0, c_rarg2);
-
   // Load into xmm registers, calculate, and put result in rax
   __ fma16(rax, c_rarg0, c_rarg1, c_rarg2);
 

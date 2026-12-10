@@ -229,14 +229,14 @@ class MacroAssembler: public Assembler {
 
   void fma16(Register dst, Register a, Register b, Register c) {
     // Load integer arguments into xmm registers
-    movdl(xmm1, c_rarg0);
-    movdl(xmm2, c_rarg1);
-    movdl(xmm0, c_rarg2);
+    movdl(xmm0, a);
+    movdl(xmm1, b);
+    movdl(xmm2, c);
 
     // Calculate and put result in rax
     vfmadd231sh(xmm0, xmm1, xmm2);
 
-    movdl(rax, xmm0);
+    movdl(dst, xmm0);
   }
 
   // Alignment
