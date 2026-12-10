@@ -229,9 +229,9 @@ class MacroAssembler: public Assembler {
 
   void fma16(Register dst, Register a, Register b, Register c) {
     // Load integer arguments into xmm registers
-    movdl(xmm0, a);
-    movdl(xmm1, b);
-    movdl(xmm2, c);
+    movdl(xmm1, a);
+    movdl(xmm2, b);
+    movdl(xmm0, c);
 
     // Calculate and put result in rax
     vfmadd231sh(xmm0, xmm1, xmm2);
